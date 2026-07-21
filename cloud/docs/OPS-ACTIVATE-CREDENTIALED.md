@@ -72,15 +72,52 @@ onto a run; `applyAscMetadata` only pushes non-empty fields (blank never wipes).
 ## B. Turn on Apple Search Ads keyword popularity (#253)
 
 The OAuth client, the `searchpopularity` reader, the connect route, and the
-verification script are all built. They stay dark behind `ASA_POPULARITY_ENABLED`
-because Apple's live v5 response shape was never exercised against a real funded
-ASA account here. **Verify against live data before flipping the flag** — a
-degraded read must yield "no popularity", never a fabricated number.
+verification script are all built — and the auth path already matches Apple's
+current 2026 **OAuth 2.0** flow (verified against Apple's live docs). They stay
+dark behind `ASA_POPULARITY_ENABLED` because Apple's live v5 response shape was
+never exercised against a real ASA account here. **Verify against live data before
+flipping the flag** — a degraded read must yield "no popularity", never a
+fabricated number.
 
-### 1. Create an ASA API certificate (Apple side)
+**Current status:** blocked on the Apple side, not ours — obtaining credentials
+requires the User Management → API-role flow below, and on the `airowe` account
+that page renders blank (a role/provisioning glitch to escalate to Apple). Until
+that's resolved there are no credentials to verify with. #253 is code-complete and
+blocks nothing else; leave it parked until the Apple-side access is sorted.
 
-Apple Search Ads → **Account Settings → API → Create API Certificate**. You get:
-a private key (PEM, EC P-256), `clientId`, `teamId`, `keyId`, `orgId`.
+### 1. Get ASA API credentials (Apple side) — the 2026 OAuth flow
+
+> **The old "Create API Certificate" button is GONE.** Apple migrated the Search
+> Ads API from certificate auth to **OAuth 2.0** (now mandatory; legacy certs work
+> only until they expire). Apple no longer issues a private key — **you generate
+> your own keypair** and upload only the public half. Our `asaAuth.ts` already
+> implements this exact OAuth flow (ES256 JWT → `appleid.apple.com/auth/oauth2/token`,
+> `scope=searchadsorg`, `X-AP-Context: orgId=` header), so **no code change is
+> needed** — only these Apple-side steps.
+
+1. **Assign yourself an API role.** Apple Ads → **Account Settings → User
+   Management** → invite/edit a user → in *User Access and Role* pick an API role
+   (**API Account Read Only** is enough for popularity). Accept the invite.
+   - ⚠️ If **User Management renders blank**, your account has a role/provisioning
+     glitch — user/API management needs the **Account Admin** role, which the
+     single-org Account Owner should already hold. This symptom has no documented
+     self-serve fix; **escalate to Apple Ads support** (Contact Us in the account
+     menu). This is currently the blocker on our account (orgId 22251290).
+2. **Generate your own EC P-256 keypair locally** (Apple issues NOTHING to download):
+   ```bash
+   openssl ecparam -genkey -name prime256v1 -noout -out asa-private-key.pem
+   openssl ec -in asa-private-key.pem -pubout -out asa-public-key.pem
+   ```
+   `asa-private-key.pem` is your private key (it replaces the old Apple `.p8`/PEM).
+3. **Upload the public key.** Account Settings → **API** → paste
+   `asa-public-key.pem`'s contents → **Save**. Apple returns a code block with
+   **`clientId`** (`SEARCHADS.…`), **`teamId`** (often identical to clientId), and
+   **`keyId`** (a UUID).
+4. **`orgId`** is separate — it's your account id (**22251290** for `airowe`), NOT
+   produced by key generation. Supplied via the `X-AP-Context: orgId=` header.
+
+You now have all five: `clientId`, `teamId`, `keyId` (step 3), `orgId` (step 4),
+and the private key (step 2).
 
 ### 2. Run the verification script against Apple's live API
 
