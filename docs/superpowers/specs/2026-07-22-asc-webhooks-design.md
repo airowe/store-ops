@@ -65,7 +65,7 @@ registration write** — all testable logic lives in pure modules.
 ```ts
 export type WebhookEvent = {
   deliveryId: string;   // Apple's unique delivery id — the dedup key
-  eventType: string;    // e.g. "appStoreVersionAppVersionStateUpdated"
+  eventType: string;    // SCREAMING_SNAKE_CASE, e.g. "APP_STORE_VERSION_APP_VERSION_STATE_UPDATED"
   ascAppId: string;     // the ASC numeric app id the event concerns
   occurredAt: string;   // ISO timestamp from the payload
 };
@@ -188,14 +188,24 @@ All pure modules test with fixed inputs — no network, no live Apple endpoint.
   logged or surfaced.
 - An unverified or malformed delivery changes NOTHING.
 
-## Open Item Resolved At Implementation
+## Event Types (resolved)
 
-The canonical Apple **event-type enum list** (the exact `eventTypes` strings to
-subscribe to) is a config constant. Apple's docs JSON slug was not fetchable
-during design; the plan resolves the canonical list from the `asc` CLI
-(`asc webhooks` help / API) or live docs at implementation time and pins it in one
-place (`WEBHOOK_EVENT_TYPES` in `ascWebhookRegister.ts`). This is a data constant,
-not an architectural decision.
+Apple documents exactly **12** webhook event types (`WebhookEventType`,
+`developer.apple.com/.../webhookeventtype.json`, verified 2026-07-22), in
+**SCREAMING_SNAKE_CASE** (not camelCase). ShipASO subscribes only to the two that
+matter to the ASO loop; the rest concern TestFlight feedback, background assets,
+and alternative distribution — out of scope for the "re-sweep this app" trigger.
+
+`WEBHOOK_EVENT_TYPES` (pinned in `ascWebhookRegister.ts`):
+- `APP_STORE_VERSION_APP_VERSION_STATE_UPDATED` — a version changed state
+  (e.g. entered `PENDING_DEVELOPER_RELEASE`, was rejected). Primary trigger.
+- `BUILD_UPLOAD_STATE_UPDATED` — a build finished processing. Secondary trigger.
+
+**Honest constraint:** Apple's webhook surface has **no customer-review event
+and no app-metadata event**. So webhooks cannot notify us when a new review
+arrives — the Customer Reviews corpus is still pulled on the cron/on-demand path,
+NOT event-driven. The two subscribed events are version-state and build-state
+only. Re-fetch `webhookeventtype.json` before release in case Apple adds types.
 
 ## Integration Points (named, not built here)
 
