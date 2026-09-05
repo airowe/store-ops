@@ -31,9 +31,12 @@ Last updated: 2026-09-03
 - Editable demo: `docs/webmcp-challenge/hyperframes-polish/`.
 - Superseded render (do not upload):
   `docs/webmcp-challenge/hyperframes-polish/renders/hyperframes-polish_2026-09-02_22-47-45.mp4`.
-- Final, upload-ready render:
-  `docs/webmcp-challenge/hyperframes-polish/renders/shipaso-webmcp-webmcp-challenge-final.mp4`
-  (44.0 seconds, 1920×1080, 30fps, H.264/AAC, 25.4 MB).
+- Final render uploaded to YouTube:
+  `docs/webmcp-challenge/hyperframes-polish/renders/shipaso-webmcp-submission.mp4`
+  (44.0 seconds, 1920×1080, 30fps, H.264/AAC, 25.0 MB).
+- Public demo: https://youtu.be/oAaqql8o_k0
+- Devpost entry: https://devpost.com/software/shipaso
+- Submission status: **submitted** on 2026-09-03; Devpost confirmed that it remains editable until the deadline.
 - The final render was inspected at its end card.  The personal-email account
   region is fully masked; the panel reports browser verification of seven
   run-detail tools and uses the current truthful boundary language.
@@ -53,7 +56,16 @@ The seven-tool count in that footage is **not** a problem: the captured route
 is a run detail page, where seven tools are expected.  The submission’s
 five-tool count refers specifically to `/runs`.
 
-## Remaining submission steps
+## Completed final revision
 
-1. Upload the final render to public YouTube with audio, add its URL to
-   `submission.md`, and submit through Devpost.
+- The editable HyperFrames composition now includes a visually explicit
+  full-listing proposal card: app name, subtitle, keywords, and promotional
+  text.  It is labelled as proposal coverage; the real displayed run remains
+  accurately labelled as staging subtitle plus keywords only.
+- A licensed premium ambient-tech music bed is placed quietly under the
+  narration, with subtle interface SFX at scene transitions.
+- The staged-run screen's bottom strip is masked so it exposes neither the
+  personal account email nor the old `Approve & reveal push` control.
+- Review preview: `http://localhost:3004/#project/hyperframes-polish` (local, may not be running).
+- The music provider is authenticated and the chosen 50-second track is frozen
+  locally at `.media/audio/bgm/bgm_001.wav`.

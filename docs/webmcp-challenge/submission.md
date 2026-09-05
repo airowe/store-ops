@@ -9,8 +9,10 @@ Deadline: **2026-09-03, 5:00pm PT**. Submit at https://webmcp.devpost.com/
 | Public repo, OSS license visible in About | **Done** — public, MIT |
 | Live URL judges can open | **Done** — https://app.shipaso.com |
 | WebMCP tools with schema + execution | **Done** — 14 tools, `cloud/web/src/webmcp/` |
-| <3-min public YouTube demo, with audio | **TODO** |
-| Text description | **Draft below** |
+| <3-min public YouTube demo, with audio | **Done** — [public YouTube demo](https://youtu.be/oAaqql8o_k0), 45 seconds, with narration, music, and SFX |
+| Text description | **Done** — submitted to Devpost |
+
+Submission: **submitted** on 2026-09-03. Public project page: [ShipASO on Devpost](https://devpost.com/software/shipaso).
 
 Judging (Stage Two, four **equally weighted** criteria, quoted from the rules):
 
