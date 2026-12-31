@@ -2,12 +2,24 @@
   "version": 1,
   "entries": [
     {
+      "date": "2026-09-10",
+      "kind": "milestone",
+      "title": "0.1.2: the app looks like ShipASO now",
+      "body": "Two days after approval, the redesign build went live. The landing page's typefaces ship in the binary, the app is dark by default with light one tap away in Settings, and the three public screens are redrawn to match shipaso.com. The change that matters most is one line: when the agent runs for a week and nothing moves, the app card now says how many proposals it recorded and that nothing moved, instead of showing nothing. Zero is still silence, because zero is not a finding. Not done: the signed-in screens are still the old look, tracked in #574. Every number is still measured or a dash, and the app still never submits for you.",
+      "links": {
+        "store": "https://apps.apple.com/us/app/shipaso-keyword-ranks/id6787632160",
+        "issue": "https://github.com/airowe/store-ops/issues/574"
+      }
+    },
+    {
       "date": "2026-09-08",
       "kind": "milestone",
       "title": "Approved. ShipASO 0.1.1 is on the App Store",
       "body": "0.1.1 was approved and released on September 8. Two rejections on the way: four guidelines at once in July, then a second in August caused by our own review notes. The listing is public now, and the first thing the app does after sign-in is audit your live listing with measured numbers or a dash. Nothing about this changes the rule the whole product runs on: it proposes, you approve, it writes a draft version, and it reads the rank back. It does not submit. Install counts and rank moves are not on this page yet because none are measured for this build.",
       "links": {
-        "store": "https://apps.apple.com/us/app/shipaso-keyword-ranks/id6787632160"
+        "store": "https://apps.apple.com/us/app/shipaso-keyword-ranks/id6787632160",
+        "post": "https://x.com/ShipASO/status/2098120722547609906",
+        "bluesky": "https://bsky.app/profile/shipaso.com/post/3mv6s62riis2r"
       }
     },
     {

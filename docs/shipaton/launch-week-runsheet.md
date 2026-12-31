@@ -68,6 +68,39 @@ Numbers appear on the journey page only once they are measured:
 - Sign-ups on app.shipaso.com with the SHIPATON26 code: the `comped`
   billing rows.
 
+## Listing enrichment, done 2026-09-09 (all via `asc`, app 6787632160)
+
+Live now, no review needed:
+
+- Promotional text on 0.1.1 now carries the Shipaton Pass line (code
+  SHIPATON26, free Startup until Dec 31).
+- Featuring nomination "ShipASO launch" (APP_LAUNCH) submitted to Apple
+  editorial, publish date 2026-09-11.
+
+Prepared, waiting on a review submission (Apple allows one per platform at a
+time, and 0.1.2 holds it). The day 0.1.2 clears, add these to a new review
+submission and submit:
+
+- **Custom product page "Shipaton"** — page `a59355bd-…`, deep link
+  shipaso.com/#shipaton, promotional text with the pass, iPhone 6.9" set
+  (login, preview, proof) and an iPad 13" set (login). Its URL for posts:
+  https://apps.apple.com/us/app/shipaso-keyword-ranks/id6787632160?ppid=a59355bd-291b-4870-981d-abd9ee3df96a
+- **In-app event "Shipaton audits, one a day"** — event `6810242656`,
+  SPECIAL_EVENT, Sep 10 to Sep 30, 22 territories, en-US copy, event card
+  (1920x1080) and details image (1080x1920) uploaded. `asc app-events submit`.
+- **Promoted purchases** for Indie, Startup and Scale, each with a 1024x1024
+  image on a new subscription version (v2). These clear the three
+  `subscriptions.images.recommended` warnings in `asc review doctor`.
+
+Captures used are in `marketing/aso/shipaso/captures-2026-09-09/`, from the
+0.1.2 Release simulator build (iPhone 17 Pro Max and iPad Pro 13, status bar
+overridden to 9:41). The signed-in screens are captured there too but are
+not on the store: they are the pre-redesign look (#574).
+
+App preview video: not made. It attaches to a version localization, 0.1.2 is
+locked in review, and the only screens worth filming are the public ones.
+Film it after #574 lands and attach it with the next version.
+
 ## 0.1.2: the new UI
 
 0.1.2 is the brand build: Fraunces, Space Grotesk and JetBrains Mono shipped
